@@ -7,6 +7,7 @@ import com.adynu.GPSLiveTrackerRN.data.routing.OsrmRoutingService
 import com.adynu.GPSLiveTrackerRN.data.routing.RouteResult
 import com.adynu.GPSLiveTrackerRN.domain.model.MemberData
 import com.adynu.GPSLiveTrackerRN.domain.model.RouteLastCalc
+import com.adynu.GPSLiveTrackerRN.domain.model.RouteMode
 import com.adynu.GPSLiveTrackerRN.domain.model.ToastType
 import com.adynu.GPSLiveTrackerRN.domain.model.computeMemberNumbers
 import com.adynu.GPSLiveTrackerRN.domain.state.RouteController
@@ -59,6 +60,13 @@ class DomainControllersTest {
         assertTrue(RouteController.shouldRecalculate(base, -6.175, 106.827, 45_000L))
         // Moved >= 150m (~222m)
         assertTrue(RouteController.shouldRecalculate(base, -6.177, 106.827, 12_000L))
+    }
+
+    @Test
+    fun routeController_ignoresCancelledOrInactiveRequestResults() {
+        assertTrue(RouteController.isCurrentRequest(4L, 4L, RouteMode.ACTIVE))
+        assertFalse(RouteController.isCurrentRequest(3L, 4L, RouteMode.ACTIVE))
+        assertFalse(RouteController.isCurrentRequest(4L, 4L, RouteMode.IDLE))
     }
 
     @Test

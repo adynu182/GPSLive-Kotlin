@@ -5,6 +5,7 @@ import com.adynu.GPSLiveTrackerRN.core.math.LatLngPoint
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
+import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -33,6 +34,8 @@ class OsrmRoutingService @Inject constructor(
         val url = "${AppConstants.OSRM_BASE_URL}/$fromLng,$fromLat;$toLng,$toLat?overview=full&geometries=geojson"
         val response: OsrmResponse = httpClient.get(url).body()
         parseOsrmResponse(response)
+    } catch (e: CancellationException) {
+        throw e
     } catch (e: Exception) {
         RouteResult.Error(e)
     }

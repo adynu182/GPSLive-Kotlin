@@ -8,7 +8,7 @@ Dokumen ini mendefinisikan arsitektur teknis, stack teknologi beserta versi stab
 
 | Lapisan | Project Sumber (RN / Expo) | Pengganti 100% Kotlin Android | Alasan |
 |---|---|---|---|
-| Bahasa | TypeScript `6.0.3` | **Kotlin `2.2.x`** | 100% Kotlin, null-safety, Coroutines & Flow |
+| Bahasa | TypeScript `6.0.3` | **Kotlin `2.4.10`** | 100% Kotlin, null-safety, Coroutines & Flow |
 | Build System | Expo / Metro / EAS | **Gradle (Kotlin DSL) + AGP `9.x` + Version Catalog (`libs.versions.toml`)** | Standar modern Android |
 | UI Framework | React Native `0.86.3` | **Jetpack Compose + Material 3 (`compose-bom:2026.11.01`)** | UI deklaratif modern, desain fleksibel (Keputusan #2) |
 | Navigasi | `expo-router` (`Stack`) | **Navigation Compose (`2.10.2`)** + Intent Deep Link parser di `MainActivity` | 2 rute (`JoinRoute`, `TrackerRoute`) + auto-join via Intent (Keputusan #7) |
@@ -209,7 +209,7 @@ app/src/main/java/com/adynu/GPSLiveTrackerRN/
 ```toml
 [versions]
 agp = "9.0.1"
-kotlin = "2.2.10"
+kotlin = "2.4.10"
 ksp = "2.2.10-2.0.2" # sesuaikan patch KSP persis dengan versi Kotlin yang dipakai
 composeBom = "2026.11.01"
 navigationCompose = "2.10.2"

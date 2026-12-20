@@ -13,8 +13,8 @@ import com.adynu.GPSLiveTrackerRN.domain.model.RouteMode
 import com.adynu.GPSLiveTrackerRN.domain.model.ToastType
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -26,7 +26,9 @@ class RouteController @Inject constructor(
     private val toastController: ToastQueueController,
     private val appScope: CoroutineScope,
 ) {
-    private val inFlight = AtomicBoolean(false)
+    private var requestGeneration = 0L
+    private var inFlightGeneration: Long? = null
+    private var inFlightJob: Job? = null
 
     fun toggleRouteButton() {
         val s = stateHolder.state.value
@@ -52,6 +54,7 @@ class RouteController @Inject constructor(
         val s = stateHolder.state.value
         val myLat = s.myLat ?: return
         val myLng = s.myLng ?: return
+        invalidateInFlightRequest()
         stateHolder.update {
             it.copy(
                 routeMode = RouteMode.ACTIVE,
@@ -76,6 +79,7 @@ class RouteController @Inject constructor(
     }
 
     fun clearRoute() {
+        invalidateInFlightRequest()
         stateHolder.update {
             it.copy(
                 routeMode = RouteMode.IDLE,
@@ -94,13 +98,17 @@ class RouteController @Inject constructor(
         toLat: Double,
         toLng: Double,
     ) {
-        if (!inFlight.compareAndSet(false, true)) return
+        if (inFlightGeneration != null) return
+        val requestId = ++requestGeneration
+        inFlightGeneration = requestId
         stateHolder.update { it.copy(isRouteLoading = true) }
 
-        appScope.launch {
+        inFlightJob = appScope.launch {
             try {
                 val result = routingService.fetchRoute(fromLat, fromLng, toLat, toLng)
-                if (stateHolder.state.value.routeMode != RouteMode.ACTIVE) return@launch
+                if (!isCurrentRequest(requestId, inFlightGeneration, stateHolder.state.value.routeMode)) {
+                    return@launch
+                }
 
                 when (result) {
                     is RouteResult.Success -> {
@@ -146,12 +154,31 @@ class RouteController @Inject constructor(
                     }
                 }
             } finally {
-                inFlight.set(false)
+                if (inFlightGeneration == requestId) {
+                    if (stateHolder.state.value.isRouteLoading) {
+                        stateHolder.update { it.copy(isRouteLoading = false) }
+                    }
+                    inFlightGeneration = null
+                    inFlightJob = null
+                }
             }
         }
     }
 
+    private fun invalidateInFlightRequest() {
+        requestGeneration += 1
+        inFlightGeneration = null
+        inFlightJob?.cancel()
+        inFlightJob = null
+    }
+
     companion object {
+        internal fun isCurrentRequest(
+            requestId: Long,
+            activeRequestId: Long?,
+            routeMode: RouteMode,
+        ): Boolean = activeRequestId == requestId && routeMode == RouteMode.ACTIVE
+
         fun shouldRecalculate(
             lastCalc: RouteLastCalc?,
             currentLat: Double,
