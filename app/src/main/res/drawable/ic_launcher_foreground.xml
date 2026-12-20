@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle teal halo -->
+    <path
+        android:fillColor="#247066"
+        android:pathData="M54,22a32,32 0 1,0 0,64a32,32 0 1,0 0,-64z" />
+    <!-- White pin silhouette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,32c-8.28,0 -15,6.72 -15,15c0,11.25 15,29 15,29s15,-17.75 15,-29c0,-8.28 -6.72,-15 -15,-15z" />
+    <!-- Red inner beacon dot -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M54,40a7,7 0 1,0 0,14a7,7 0 1,0 0,-14z" />
+</vector>

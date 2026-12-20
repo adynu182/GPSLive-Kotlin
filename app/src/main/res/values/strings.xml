@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GPSLive Tracker</string>
+
+    <!-- JoinScreen -->
+    <string name="join_title">GPS Live</string>
+    <string name="join_subtitle">Berbagi lokasi real-time</string>
+    <string name="join_tab_create">✨ Buat Room</string>
+    <string name="join_tab_join">🔗 Gabung Room</string>
+    <string name="join_label_your_room">Kode room kamu</string>
+    <string name="join_hint_regenerate">🔄 ketuk untuk generate baru</string>
+    <string name="join_label_enter_room">Masukkan kode room</string>
+    <string name="join_placeholder_room">Contoh: ABCD12</string>
+    <string name="join_label_name">Nama kamu</string>
+    <string name="join_placeholder_name">Masukkan nama…</string>
+    <string name="join_label_avatar">Pilih avatar</string>
+    <string name="join_btn_share">Bagikan Lokasi</string>
+    <string name="join_divider_or">atau</string>
+    <string name="join_btn_offline">Mode Navigasi Offline</string>
+    <string name="join_footer">Lokasi hanya dibagikan selama sesi aktif</string>
+
+    <!-- TrackerScreen / Header / Overlays -->
+    <string name="header_offline_nav">Offline Nav</string>
+    <string name="header_no_signal">No Signal</string>
+    <string name="connection_offline_banner">📡 Offline — mencoba sambung kembali…</string>
+    <string name="members_title">Anggota</string>
+    <string name="members_suffix_me"> (Me)</string>
+    <string name="members_suffix_follow"> 🎯</string>
+    <string name="follow_label">%1$s Mengikuti %2$s</string>
+    <string name="picking_hint">📍 Ketuk peta untuk pilih tujuan</string>
+    <string name="bottom_route_title">Menuju tujuan</string>
+    <string name="bottom_empty">Belum ada anggota lain di peta…</string>
+
+    <!-- Logout Dialog -->
+    <string name="logout_title">Keluar</string>
+    <string name="logout_message">Yakin ingin keluar dari sesi ini?</string>
+    <string name="logout_cancel">Batal</string>
+    <string name="logout_confirm">Keluar</string>
+
+    <!-- Share -->
+    <string name="share_subject">GPS Live — Kode Room</string>
+
+    <!-- Toasts -->
+    <string name="toast_member_joined">%1$s %2$s bergabung!</string>
+    <string name="toast_member_left">%1$s %2$s keluar</string>
+    <string name="toast_arrived">🏁 Sampai tujuan!</string>
+    <string name="toast_room_copied">📋 Kode room disalin!</string>
+    <string name="toast_deeplink_active">Keluar dari sesi saat ini untuk gabung ke room %1$s</string>
+    <string name="toast_err_firebase_not_ready">⚠️ Firebase belum siap. Tambahkan google-services.json terlebih dahulu.</string>
+    <string name="toast_err_room_empty">⚠️ Masukkan kode room dulu!</string>
+    <string name="toast_err_room_short">⚠️ Kode room minimal 4 karakter!</string>
+    <string name="toast_err_name_empty">⚠️ Masukkan nama kamu dulu!</string>
+    <string name="toast_err_name_duplicate">⚠️ Nama sedang aktif digunakan di room ini!</string>
+    <string name="toast_err_no_internet">⚠️ Tidak ada koneksi internet. Coba lagi.</string>
+    <string name="toast_err_route_failed">⚠️ Gagal menghitung rute — coba lagi</string>
+    <string name="toast_err_route_not_found">⚠️ Rute ke titik itu tidak ditemukan</string>
+    <string name="toast_info_waiting_gps">Menunggu sinyal GPS…</string>
+    <string name="toast_info_notif_denied">Notifikasi status disembunyikan (izin notifikasi ditolak)</string>
+
+    <!-- Foreground Notification -->
+    <string name="notif_channel_name">Pelacakan Lokasi Aktif</string>
+    <string name="notif_channel_desc">Menampilkan status pelacakan lokasi GPS Live di latar belakang</string>
+    <string name="notif_title_online">GPS Live aktif</string>
+    <string name="notif_title_offline">Navigasi Offline aktif</string>
+    <string name="notif_text_online_sharing">Mengirim sinyal lokasi ke room %1$s</string>
+    <string name="notif_text_online_paused">Berbagi lokasi di room %1$s sedang dijeda</string>
+    <string name="notif_text_online_offline">Offline — mencoba sambung kembali (%1$s)</string>
+    <string name="notif_text_offline_nav">Melacak lokasi secara lokal di perangkat</string>
+    <string name="notif_action_stop">Hentikan</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_copy_room_code">Salin kode room</string>
+    <string name="cd_share_room_code">Bagikan kode room</string>
+    <string name="cd_toggle_members">Buka atau tutup daftar anggota</string>
+    <string name="cd_stop_follow">Berhenti mengikuti</string>
+    <string name="cd_zoom_in">Perbesar peta</string>
+    <string name="cd_zoom_out">Perkecil peta</string>
+    <string name="cd_reset_compass">Reset kompas dan arah utara</string>
+    <string name="cd_toggle_nav_mode">Aktifkan atau matikan mode navigasi</string>
+    <string name="cd_toggle_sharing">Aktifkan atau jeda berbagi lokasi</string>
+    <string name="cd_toggle_route">Atur rute navigasi</string>
+    <string name="cd_fit_all">Tampilkan semua anggota</string>
+    <string name="cd_toggle_labels">Tampilkan atau sembunyikan label nama</string>
+    <string name="cd_toggle_theme">Ubah tema terang atau gelap</string>
+    <string name="cd_logout">Keluar dari sesi</string>
+</resources>
