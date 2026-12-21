@@ -43,7 +43,8 @@ class LocationTracker @Inject constructor(
     private var sensorListener: SensorEventListener? = null
     private var demoJob: Job? = null
     private var isTrackingGps = false
-    private var isRunningDemo = false
+    var isRunningDemo = false
+        private set
 
     val headingTracker = HeadingTracker()
 

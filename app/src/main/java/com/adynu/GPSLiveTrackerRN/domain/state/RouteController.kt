@@ -64,7 +64,7 @@ class RouteController @Inject constructor(
                 routeLastCalc = null,
             )
         }
-        requestRoute(myLat, myLng, destLat, destLng)
+        requestRoute(myLat, myLng, destLat, destLng, System.currentTimeMillis())
     }
 
     fun maybeRecalculateRoute(nowMs: Long = System.currentTimeMillis()) {
@@ -75,7 +75,7 @@ class RouteController @Inject constructor(
         val myLng = s.myLng ?: return
 
         if (!shouldRecalculate(s.routeLastCalc, myLat, myLng, nowMs)) return
-        requestRoute(myLat, myLng, dest.lat, dest.lng)
+        requestRoute(myLat, myLng, dest.lat, dest.lng, nowMs)
     }
 
     fun clearRoute() {
@@ -97,11 +97,19 @@ class RouteController @Inject constructor(
         fromLng: Double,
         toLat: Double,
         toLng: Double,
+        nowMs: Long,
     ) {
         if (inFlightGeneration != null) return
         val requestId = ++requestGeneration
         inFlightGeneration = requestId
-        stateHolder.update { it.copy(isRouteLoading = true) }
+        // Record the attempt up front, not only on success, so a failed request
+        // also waits for RECALC_MIN_DIST_M / RECALC_MIN_MS before retrying.
+        stateHolder.update {
+            it.copy(
+                isRouteLoading = true,
+                routeLastCalc = RouteLastCalc(lat = fromLat, lng = fromLng, timeMs = nowMs),
+            )
+        }
 
         inFlightJob = appScope.launch {
             try {

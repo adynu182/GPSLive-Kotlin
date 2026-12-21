@@ -246,7 +246,8 @@ class SessionController @Inject constructor(
     }
 
     fun startLocationTrackingWithPermission(hasLocationPermission: Boolean) {
-        if (!stateHolder.state.value.isSessionActive) return
+        val session = stateHolder.state.value
+        if (!session.isSessionActive) return
 
         if (hasLocationPermission) {
             LocationTrackingService.start(context)
@@ -257,10 +258,19 @@ class SessionController @Inject constructor(
         } else {
             // Android 14+ guard: Demo Mode runs in-process without ForegroundService
             LocationTrackingService.stop(context)
-            locationTracker.startDemoMode(
-                scope = appScope,
-                onFix = ::handleLocationFix,
-            )
+            if (session.offlineMode) {
+                locationTracker.startDemoMode(
+                    scope = appScope,
+                    onFix = ::handleLocationFix,
+                )
+            } else {
+                // Never share simulated positions with other room members
+                locationTracker.stopAll()
+                toastController.pushToast(
+                    context.getString(R.string.toast_err_location_denied),
+                    ToastType.ERROR,
+                )
+            }
         }
     }
 
@@ -363,6 +373,8 @@ class SessionController @Inject constructor(
     private fun handleLocationFix(fix: LocationFix) {
         val current = stateHolder.state.value
         if (!current.isSessionActive) return
+        // A demo loop left over from an offline session must not reach an online room
+        if (!current.offlineMode && locationTracker.isRunningDemo) return
 
         val accuracyRounded = fix.accuracyMeters.roundToInt()
         val accuracyStr = "±$accuracyRounded m"

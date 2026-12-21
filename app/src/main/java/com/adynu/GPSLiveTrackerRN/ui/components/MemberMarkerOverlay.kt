@@ -109,7 +109,8 @@ fun MemberMarkerOverlay(
                 val isOnline = member.sharing
                 val memberColor = if (isOnline) parseHexColor(member.color, colors.primary) else colors.offlineGray
                 val num = memberNumbers[uid] ?: 0
-                val heading = if (isMe) myHeading ?: 0f else 0f
+                // rotationZ is screen-relative: subtract the map bearing, which nav mode sets to myHeading
+                val arrowRotation = if (isMe) (myHeading ?: 0f) - map.cameraPosition.bearing.toFloat() else 0f
 
                 var markerW by remember { mutableIntStateOf(0) }
                 var markerH by remember { mutableIntStateOf(0) }
@@ -132,7 +133,7 @@ fun MemberMarkerOverlay(
                         Box(
                             modifier = Modifier
                                 .size(44.dp)
-                                .graphicsLayer { rotationZ = heading },
+                                .graphicsLayer { rotationZ = arrowRotation },
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
