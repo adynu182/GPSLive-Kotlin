@@ -32,6 +32,13 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            // Ship ARM only; x86/x86_64 are for emulators. Debug builds keep every ABI.
+            ndk {
+                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            }
+            // Signed with the debug key so the APK can be installed for testing.
+            // Switch to your own keystore before distributing it.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
