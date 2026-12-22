@@ -60,7 +60,6 @@ fun MembersList(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(onClick = onToggleCollapsed)
                     .padding(horizontal = 14.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -88,12 +87,6 @@ fun MembersList(
                         )
                     }
                 }
-                Text(
-                    text = if (collapsed) "▼" else "▲",
-                    color = colors.muted,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                )
             }
 
             if (!collapsed) {
