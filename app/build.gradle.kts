@@ -10,6 +10,9 @@ if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
 }
 
+// The debug workflow passes -ParmOnly=true to drop the emulator ABIs from its APK
+val armOnly = providers.gradleProperty("armOnly").orNull == "true"
+
 android {
     namespace = "com.adynu.GPSLiveTrackerRN"
     compileSdk = 36
@@ -25,6 +28,14 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Local debug builds keep every ABI so x86 emulators still work
+            if (armOnly) {
+                ndk {
+                    abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+                }
+            }
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -32,7 +43,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            // Ship ARM only; x86/x86_64 are for emulators. Debug builds keep every ABI.
+            // Ship ARM only; x86/x86_64 are for emulators
             ndk {
                 abiFilters += listOf("arm64-v8a", "armeabi-v7a")
             }
